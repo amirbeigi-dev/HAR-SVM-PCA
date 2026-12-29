@@ -1,0 +1,13 @@
+scaling,kernel,pca,features,cv_accuracy,test_accuracy,test_macro_f1,predict_seconds,params
+z-score,linear,False,561,0.9166,0.962,0.9629,0.0186,C=0.1
+z-score,rbf,False,561,0.9076,0.9549,0.9543,1.8384,C=10 gamma=0.001
+z-score,poly,False,561,0.9045,0.9376,0.9352,0.907,C=1 gamma=0.01
+min-max,linear,False,561,0.9199,0.963,0.9632,0.022,C=1
+min-max,rbf,False,561,0.9236,0.9562,0.9559,1.5119,C=10 gamma=0.01
+min-max,poly,False,561,0.9253,0.9515,0.951,0.8201,C=10 gamma=0.01
+z-score,linear,True,102,0.8974,0.9298,0.9287,0.018,C=1
+z-score,rbf,True,102,0.8894,0.9382,0.9367,0.4076,C=10 gamma=0.001
+z-score,poly,True,102,0.892,0.9264,0.9238,0.3466,C=1 gamma=0.1
+min-max,linear,True,67,0.9041,0.9437,0.9429,0.0195,C=1
+min-max,rbf,True,67,0.9051,0.9393,0.9383,0.3078,C=10 gamma=0.01
+min-max,poly,True,67,0.9022,0.9345,0.9323,0.1231,C=10 gamma=0.1
