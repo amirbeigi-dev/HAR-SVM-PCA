@@ -50,3 +50,7 @@ All scores and chosen settings are in [`results/results.csv`](results/results.cs
 ## Data
 
 Anguita, Ghio, Oneto, Parra and Reyes-Ortiz, [*Human Activity Recognition Using Smartphones*](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones), UCI Machine Learning Repository. 30 people wore a phone on the waist. The data is not included here.
+
+## License
+
+The code is under the [MIT License](LICENSE). The dataset has its own terms.
