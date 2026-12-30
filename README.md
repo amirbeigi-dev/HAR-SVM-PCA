@@ -26,6 +26,14 @@ PCA cut 561 features to 67 with min-max scaling and 102 with z-scores, keeping 9
 
 Most mistakes are between sitting and standing, where the phone barely moves, and between walking on the flat and on stairs. Lying down was never missed.
 
+### It depends on the person
+
+| Person | 24 | 13 | 2 | 12 | 4 | 18 | 20 | 10 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Accuracy | 100% | 99% | 98% | 98% | 97% | 96% | 95% | 86% | 86% |
+
+Two of the nine people were much harder to recognise than the rest. With so few people, 95.1% is a rough figure: resampling the nine people gives a 95% interval of about 92% to 98%.
+
 ## Method
 
 - **People are kept apart.** Settings are tuned by cross-validation in which each person appears in one fold only. A random split would put the same person on both sides and make the scores look better than they are.
@@ -45,7 +53,7 @@ python har.py --data data          # a few minutes on 4 cores
 python plot_confusion.py
 ```
 
-All scores and chosen settings are in [`results/results.csv`](results/results.csv).
+All scores and chosen settings are in [`results/results.csv`](results/results.csv), and the accuracy for each person is in [`results/per_person.csv`](results/per_person.csv).
 
 ## Data
 

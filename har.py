@@ -92,6 +92,10 @@ def main():
     pd.DataFrame(matrix, labels, labels).to_csv(args.out / "confusion_matrix.csv")
     print("Selected:", rows[best])
 
+    correct = pd.Series(predictions[best] == test[1].to_numpy())
+    people = correct.groupby(test[2].to_numpy()).agg(windows="size", accuracy="mean")
+    people.round(4).to_csv(args.out / "per_person.csv", index_label="person")
+
 
 if __name__ == "__main__":
     main()

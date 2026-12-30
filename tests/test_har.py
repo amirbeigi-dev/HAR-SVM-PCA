@@ -40,3 +40,13 @@ def test_shared_people_are_refused(data, monkeypatch):
     monkeypatch.setattr("sys.argv", ["har.py", "--data", str(data)])
     with pytest.raises(ValueError, match="same person"):
         har.main()
+
+
+def test_results_are_written(data, monkeypatch, tmp_path):
+    monkeypatch.setattr(har, "SCALERS", {"z-score": har.StandardScaler})
+    monkeypatch.setattr(har, "KERNELS", {"linear": har.KERNELS["linear"]})
+    monkeypatch.setattr("sys.argv", ["har.py", "--data", str(data), "--out", str(tmp_path / "out")])
+    har.main()
+    people = pd.read_csv(tmp_path / "out/per_person.csv", index_col="person")
+    assert people.index.tolist() == [4] and people.loc[4, "windows"] == 20
+    assert len(pd.read_csv(tmp_path / "out/results.csv")) == 2
